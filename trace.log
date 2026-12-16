@@ -1,0 +1,402 @@
+=== OPERATION DEAD DROP TRACE | map=map_B ===
+ML Priors: SIGINT hotspot (col=1.23, row=7.86) -> near (8, 1); Top P(File): (8, 1):0.75, (8, 2):0.22, (7, 1):0.03 | Active Intel Reports=14 (tau_gen=0.87, tau_clr=0.87)
+  Intel R01: FILE at (8, 1) [SATELLITE, age=15.0h, corr=1, sig=0.49] => P(accurate)=0.702 (trusted=False)
+  Intel R02: CLEAR at (7, 7) [DRONE, age=40.2h, corr=2, sig=0.72] => P(accurate)=0.403 (trusted=False)
+  Intel R03: CLEAR at (1, 6) [SATELLITE, age=15.9h, corr=2, sig=0.01] => P(accurate)=0.456 (trusted=False)
+  Intel R04: CLEAR at (5, 2) [INFORMANT, age=19.4h, corr=3, sig=0.32] => P(accurate)=0.136 (trusted=False)
+  Intel R05: CLEAR at (4, 6) [SIGINT, age=3.2h, corr=4, sig=0.15] => P(accurate)=0.564 (trusted=False)
+  Intel R06: FILE at (8, 1) [SATELLITE, age=3.4h, corr=3, sig=0.69] => P(accurate)=0.944 (trusted=True)
+  Intel R07: CLEAR at (4, 6) [SIGINT, age=17.0h, corr=0, sig=0.14] => P(accurate)=0.079 (trusted=False)
+  Intel R08: MINE at (8, 4) [DRONE, age=15.7h, corr=2, sig=0.88] => P(accurate)=0.877 (trusted=True)
+  Intel R09: MINE at (5, 2) [DRONE, age=21.8h, corr=1, sig=0.36] => P(accurate)=0.529 (trusted=False)
+  Intel R10: FILE at (8, 1) [SIGINT, age=36.1h, corr=3, sig=0.6] => P(accurate)=0.405 (trusted=False)
+  Intel R11: MINE at (4, 6) [SATELLITE, age=5.6h, corr=0, sig=0.66] => P(accurate)=0.815 (trusted=False)
+  Intel R12: FILE at (2, 5) [INFORMANT, age=27.6h, corr=4, sig=0.49] => P(accurate)=0.296 (trusted=False)
+  Intel R13: FILE at (3, 1) [SIGINT, age=32.4h, corr=4, sig=0.24] => P(accurate)=0.394 (trusted=False)
+  Intel R14: FILE at (4, 7) [INFORMANT, age=3.0h, corr=0, sig=0.87] => P(accurate)=0.279 (trusted=False)
+
+--- Step 0 | pos=(1, 1) | tremor=False | signal=NONE | has_file=False | last_result=START | actions_left=100 ---
+TELL: Visited(1, 1), NoTremor(1, 1), Signal=NONE
+  [INTEL REVISION] Intel Revision: Dropped R13 (FILE at (3, 1), p_acc=0.394) because cell (3, 1) eliminated as FILE by sensors.
+ASK: |Safe|=3, Mines=[], |FileCands|=58
+ASK BC Safe((2, 1)) => True
+  Safe((2, 1)) <= [R_ClearStart]
+    ClearStart((2, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'N') | SAFE_EXPLORE | Safe target (2, 1): P(File)=0.000, E[FileElim]=3.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=6
+
+--- Step 1 | pos=(2, 1) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=99 ---
+TELL: Visited(2, 1), NoTremor(2, 1), Signal=NONE
+  [PROP PROOF] Resolution: ~Tremor_2_1 & (Tremor_2_1 | ~Mine_3_1) |- ~Mine_3_1 (Safe (3, 1))
+  [PROP PROOF] Resolution: ~Tremor_2_1 & (Tremor_2_1 | ~Mine_2_2) |- ~Mine_2_2 (Safe (2, 2))
+  [FOL FORWARD CHAINING] Derived: Safe((3, 1)), Safe((2, 2))
+ASK: |Safe|=5, Mines=[], |FileCands|=55
+ASK BC Safe((3, 1)) => True
+  Safe((3, 1)) <= [R_SafeNoTremor]
+    NoTremor((2, 1)) [Percept]
+    Visited((2, 1)) [Percept]
+    Adjacent((3, 1), (2, 1)) [Grid:Adjacent]
+ACTION: ('MOVE', 'N') | SAFE_EXPLORE | Safe target (3, 1): P(File)=0.000, E[FileElim]=3.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=5
+
+--- Step 2 | pos=(3, 1) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=98 ---
+TELL: Visited(3, 1), NoTremor(3, 1), Signal=NONE
+  [PROP PROOF] Resolution: ~Tremor_3_1 & (Tremor_3_1 | ~Mine_4_1) |- ~Mine_4_1 (Safe (4, 1))
+  [PROP PROOF] Resolution: ~Tremor_3_1 & (Tremor_3_1 | ~Mine_3_2) |- ~Mine_3_2 (Safe (3, 2))
+  [FOL FORWARD CHAINING] Derived: Safe((4, 1)), Safe((3, 2))
+ASK: |Safe|=7, Mines=[], |FileCands|=52
+ASK BC Safe((4, 1)) => True
+  Safe((4, 1)) <= [R_SafeNoTremor]
+    NoTremor((3, 1)) [Percept]
+    Visited((3, 1)) [Percept]
+    Adjacent((4, 1), (3, 1)) [Grid:Adjacent]
+ACTION: ('MOVE', 'N') | SAFE_EXPLORE | Safe target (4, 1): P(File)=0.000, E[FileElim]=3.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=4
+
+--- Step 3 | pos=(4, 1) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=97 ---
+TELL: Visited(4, 1), NoTremor(4, 1), Signal=NONE
+  [PROP PROOF] Resolution: ~Tremor_4_1 & (Tremor_4_1 | ~Mine_5_1) |- ~Mine_5_1 (Safe (5, 1))
+  [PROP PROOF] Resolution: ~Tremor_4_1 & (Tremor_4_1 | ~Mine_4_2) |- ~Mine_4_2 (Safe (4, 2))
+  [FOL FORWARD CHAINING] Derived: Safe((5, 1)), Safe((4, 2))
+ASK: |Safe|=9, Mines=[], |FileCands|=49
+ASK BC Safe((5, 1)) => True
+  Safe((5, 1)) <= [R_SafeNoTremor]
+    NoTremor((4, 1)) [Percept]
+    Visited((4, 1)) [Percept]
+    Adjacent((5, 1), (4, 1)) [Grid:Adjacent]
+ACTION: ('MOVE', 'N') | SAFE_EXPLORE | Safe target (5, 1): P(File)=0.000, E[FileElim]=3.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=3
+
+--- Step 4 | pos=(5, 1) | tremor=True | signal=NONE | has_file=False | last_result=OK | actions_left=96 ---
+TELL: Visited(5, 1), Tremor(5, 1), Signal=NONE
+ASK: |Safe|=9, Mines=[], |FileCands|=46
+ASK BC Safe((4, 2)) => True
+  Safe((4, 2)) <= [R_SafeNoTremor]
+    NoTremor((4, 1)) [Percept]
+    Visited((4, 1)) [Percept]
+    Adjacent((4, 2), (4, 1)) [Grid:Adjacent]
+ACTION: ('MOVE', 'S') | SAFE_EXPLORE | Safe target (4, 2): P(File)=0.000, E[FileElim]=1.0, unk_nbrs=2, bfs_dist=2, dist_to_hotspot((8, 1))=5
+
+--- Step 5 | pos=(4, 1) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=95 ---
+TELL: Visited(4, 1), NoTremor(4, 1), Signal=NONE
+ASK: |Safe|=9, Mines=[], |FileCands|=46
+ASK BC Safe((4, 2)) => True
+  Safe((4, 2)) <= [R_SafeNoTremor]
+    NoTremor((4, 1)) [Percept]
+    Visited((4, 1)) [Percept]
+    Adjacent((4, 2), (4, 1)) [Grid:Adjacent]
+ACTION: ('MOVE', 'E') | SAFE_EXPLORE | Safe target (4, 2): P(File)=0.000, E[FileElim]=1.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=5
+
+--- Step 6 | pos=(4, 2) | tremor=True | signal=NONE | has_file=False | last_result=OK | actions_left=94 ---
+TELL: Visited(4, 2), Tremor(4, 2), Signal=NONE
+ASK: |Safe|=9, Mines=[], |FileCands|=45
+ASK BC Safe((3, 2)) => True
+  Safe((3, 2)) <= [R_SafeNoTremor]
+    NoTremor((3, 1)) [Percept]
+    Visited((3, 1)) [Percept]
+    Adjacent((3, 2), (3, 1)) [Grid:Adjacent]
+ACTION: ('MOVE', 'S') | SAFE_EXPLORE | Safe target (3, 2): P(File)=0.000, E[FileElim]=1.0, unk_nbrs=1, bfs_dist=1, dist_to_hotspot((8, 1))=6
+
+--- Step 7 | pos=(3, 2) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=93 ---
+TELL: Visited(3, 2), NoTremor(3, 2), Signal=NONE
+  [PROP PROOF] Resolution: ~Tremor_3_2 & (Tremor_3_2 | ~Mine_3_3) |- ~Mine_3_3 (Safe (3, 3))
+  [FOL FORWARD CHAINING] Derived: Safe((3, 3))
+ASK: |Safe|=10, Mines=[], |FileCands|=44
+ASK BC Safe((3, 3)) => True
+  Safe((3, 3)) <= [R_SafeNoTremor]
+    NoTremor((3, 2)) [Percept]
+    Visited((3, 2)) [Percept]
+    Adjacent((3, 3), (3, 2)) [Grid:Adjacent]
+ACTION: ('MOVE', 'E') | SAFE_EXPLORE | Safe target (3, 3): P(File)=0.000, E[FileElim]=2.0, unk_nbrs=3, bfs_dist=1, dist_to_hotspot((8, 1))=7
+
+--- Step 8 | pos=(3, 3) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=92 ---
+TELL: Visited(3, 3), NoTremor(3, 3), Signal=NONE
+  [INTEL REVISION] Intel Revision: Dropped R04 (CLEAR at (5, 2), p_acc=0.136) because cell (5, 2) proven MINE by sensors.
+  [PROP PROOF] Resolution: ~Tremor_3_3 & (Tremor_3_3 | ~Mine_4_3) |- ~Mine_4_3 (Safe (4, 3))
+  [PROP PROOF] Resolution: ~Tremor_3_3 & (Tremor_3_3 | ~Mine_2_3) |- ~Mine_2_3 (Safe (2, 3))
+  [PROP PROOF] Resolution: ~Tremor_3_3 & (Tremor_3_3 | ~Mine_3_4) |- ~Mine_3_4 (Safe (3, 4))
+  [PROP PROOF] Unit Resolution: (Mine_3_2 | Mine_4_1 | Mine_4_3 | Mine_5_2 | ~Tremor_4_2) |- Mine_5_2 (Mine at (5, 2))
+  [FOL FORWARD CHAINING] Derived: Safe((4, 3)), Safe((2, 3)), Safe((3, 4)), Mine((5, 2))
+  [RESOLUTION REFUTATION PROOF] Mine at (5, 2):
+    Resolve (~Mine_5_2) + (Mine_3_2 | Mine_4_1 | Mine_4_3 | Mine_5_2) => (Mine_3_2 | Mine_4_1 | Mine_4_3)
+    Resolve (Mine_3_2 | Mine_4_1 | Mine_4_3) + (~Mine_4_1) => (Mine_3_2 | Mine_4_3)
+    Resolve (Mine_3_2 | Mine_4_3) + (~Mine_3_2) => (Mine_4_3)
+    Resolve (Mine_4_3) + (~Mine_4_3) => FALSE (Empty Clause) [QED]
+ASK: |Safe|=13, Mines=[(5, 2)], |FileCands|=42
+ASK BC Safe((4, 3)) => True
+  Safe((4, 3)) <= [R_SafeNoTremor]
+    NoTremor((3, 3)) [Percept]
+    Visited((3, 3)) [Percept]
+    Adjacent((4, 3), (3, 3)) [Grid:Adjacent]
+ACTION: ('MOVE', 'N') | SAFE_EXPLORE | Safe target (4, 3): P(File)=0.000, E[FileElim]=3.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=6
+
+--- Step 9 | pos=(4, 3) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=91 ---
+TELL: Visited(4, 3), NoTremor(4, 3), Signal=NONE
+  [PROP PROOF] Resolution: ~Tremor_4_3 & (Tremor_4_3 | ~Mine_5_3) |- ~Mine_5_3 (Safe (5, 3))
+  [PROP PROOF] Resolution: ~Tremor_4_3 & (Tremor_4_3 | ~Mine_4_4) |- ~Mine_4_4 (Safe (4, 4))
+  [FOL FORWARD CHAINING] Derived: Safe((5, 3)), Safe((4, 4))
+ASK: |Safe|=15, Mines=[(5, 2)], |FileCands|=39
+ASK BC Safe((5, 3)) => True
+  Safe((5, 3)) <= [R_SafeNoTremor]
+    NoTremor((4, 3)) [Percept]
+    Visited((4, 3)) [Percept]
+    Adjacent((5, 3), (4, 3)) [Grid:Adjacent]
+ACTION: ('MOVE', 'N') | SAFE_EXPLORE | Safe target (5, 3): P(File)=0.000, E[FileElim]=3.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=5
+
+--- Step 10 | pos=(5, 3) | tremor=True | signal=NONE | has_file=False | last_result=OK | actions_left=90 ---
+TELL: Visited(5, 3), Tremor(5, 3), Signal=NONE
+ASK: |Safe|=15, Mines=[(5, 2)], |FileCands|=36
+ASK BC Safe((4, 4)) => True
+  Safe((4, 4)) <= [R_SafeNoTremor]
+    NoTremor((4, 3)) [Percept]
+    Visited((4, 3)) [Percept]
+    Adjacent((4, 4), (4, 3)) [Grid:Adjacent]
+ACTION: ('MOVE', 'S') | SAFE_EXPLORE | Safe target (4, 4): P(File)=0.000, E[FileElim]=1.0, unk_nbrs=2, bfs_dist=2, dist_to_hotspot((8, 1))=7
+
+--- Step 11 | pos=(4, 3) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=89 ---
+TELL: Visited(4, 3), NoTremor(4, 3), Signal=NONE
+ASK: |Safe|=15, Mines=[(5, 2)], |FileCands|=36
+ASK BC Safe((4, 4)) => True
+  Safe((4, 4)) <= [R_SafeNoTremor]
+    NoTremor((4, 3)) [Percept]
+    Visited((4, 3)) [Percept]
+    Adjacent((4, 4), (4, 3)) [Grid:Adjacent]
+ACTION: ('MOVE', 'E') | SAFE_EXPLORE | Safe target (4, 4): P(File)=0.000, E[FileElim]=1.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=7
+
+--- Step 12 | pos=(4, 4) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=88 ---
+TELL: Visited(4, 4), NoTremor(4, 4), Signal=NONE
+  [PROP PROOF] Resolution: ~Tremor_4_4 & (Tremor_4_4 | ~Mine_5_4) |- ~Mine_5_4 (Safe (5, 4))
+  [PROP PROOF] Resolution: ~Tremor_4_4 & (Tremor_4_4 | ~Mine_4_5) |- ~Mine_4_5 (Safe (4, 5))
+  [FOL FORWARD CHAINING] Derived: Safe((5, 4)), Safe((4, 5))
+ASK: |Safe|=17, Mines=[(5, 2)], |FileCands|=35
+ASK BC Safe((5, 4)) => True
+  Safe((5, 4)) <= [R_SafeNoTremor]
+    NoTremor((4, 4)) [Percept]
+    Visited((4, 4)) [Percept]
+    Adjacent((5, 4), (4, 4)) [Grid:Adjacent]
+ACTION: ('MOVE', 'N') | SAFE_EXPLORE | Safe target (5, 4): P(File)=0.000, E[FileElim]=3.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=6
+
+--- Step 13 | pos=(5, 4) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=87 ---
+TELL: Visited(5, 4), NoTremor(5, 4), Signal=NONE
+  [PROP PROOF] Resolution: ~Tremor_5_4 & (Tremor_5_4 | ~Mine_6_4) |- ~Mine_6_4 (Safe (6, 4))
+  [PROP PROOF] Resolution: ~Tremor_5_4 & (Tremor_5_4 | ~Mine_5_5) |- ~Mine_5_5 (Safe (5, 5))
+  [FOL FORWARD CHAINING] Derived: Safe((6, 4)), Safe((5, 5))
+ASK: |Safe|=19, Mines=[(5, 2)], |FileCands|=32
+ASK BC Safe((6, 4)) => True
+  Safe((6, 4)) <= [R_SafeNoTremor]
+    NoTremor((5, 4)) [Percept]
+    Visited((5, 4)) [Percept]
+    Adjacent((6, 4), (5, 4)) [Grid:Adjacent]
+ACTION: ('MOVE', 'N') | SAFE_EXPLORE | Safe target (6, 4): P(File)=0.000, E[FileElim]=3.0, unk_nbrs=3, bfs_dist=1, dist_to_hotspot((8, 1))=5
+
+--- Step 14 | pos=(6, 4) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=86 ---
+TELL: Visited(6, 4), NoTremor(6, 4), Signal=NONE
+  [PROP PROOF] Resolution: ~Tremor_6_4 & (Tremor_6_4 | ~Mine_7_4) |- ~Mine_7_4 (Safe (7, 4))
+  [PROP PROOF] Resolution: ~Tremor_6_4 & (Tremor_6_4 | ~Mine_6_5) |- ~Mine_6_5 (Safe (6, 5))
+  [PROP PROOF] Resolution: ~Tremor_6_4 & (Tremor_6_4 | ~Mine_6_3) |- ~Mine_6_3 (Safe (6, 3))
+  [FOL FORWARD CHAINING] Derived: Safe((7, 4)), Safe((6, 5)), Safe((6, 3))
+ASK: |Safe|=22, Mines=[(5, 2)], |FileCands|=29
+ASK BC Safe((7, 4)) => True
+  Safe((7, 4)) <= [R_SafeNoTremor]
+    NoTremor((6, 4)) [Percept]
+    Visited((6, 4)) [Percept]
+    Adjacent((7, 4), (6, 4)) [Grid:Adjacent]
+ACTION: ('MOVE', 'N') | SAFE_EXPLORE | Safe target (7, 4): P(File)=0.000, E[FileElim]=4.0, unk_nbrs=3, bfs_dist=1, dist_to_hotspot((8, 1))=4
+
+--- Step 15 | pos=(7, 4) | tremor=True | signal=NONE | has_file=False | last_result=OK | actions_left=85 ---
+TELL: Visited(7, 4), Tremor(7, 4), Signal=NONE
+ASK: |Safe|=22, Mines=[(5, 2)], |FileCands|=25
+ASK BC Safe((6, 3)) => True
+  Safe((6, 3)) <= [R_SafeNoTremor]
+    NoTremor((6, 4)) [Percept]
+    Visited((6, 4)) [Percept]
+    Adjacent((6, 3), (6, 4)) [Grid:Adjacent]
+ACTION: ('MOVE', 'S') | SAFE_EXPLORE | Safe target (6, 3): P(File)=0.000, E[FileElim]=0.0, unk_nbrs=2, bfs_dist=2, dist_to_hotspot((8, 1))=4
+
+--- Step 16 | pos=(6, 4) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=84 ---
+TELL: Visited(6, 4), NoTremor(6, 4), Signal=NONE
+ASK: |Safe|=22, Mines=[(5, 2)], |FileCands|=25
+ASK BC Safe((6, 3)) => True
+  Safe((6, 3)) <= [R_SafeNoTremor]
+    NoTremor((6, 4)) [Percept]
+    Visited((6, 4)) [Percept]
+    Adjacent((6, 3), (6, 4)) [Grid:Adjacent]
+ACTION: ('MOVE', 'W') | SAFE_EXPLORE | Safe target (6, 3): P(File)=0.000, E[FileElim]=0.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=4
+
+--- Step 17 | pos=(6, 3) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=83 ---
+TELL: Visited(6, 3), NoTremor(6, 3), Signal=NONE
+  [PROP PROOF] Resolution: ~Tremor_6_3 & (Tremor_6_3 | ~Mine_7_3) |- ~Mine_7_3 (Safe (7, 3))
+  [PROP PROOF] Resolution: ~Tremor_6_3 & (Tremor_6_3 | ~Mine_6_2) |- ~Mine_6_2 (Safe (6, 2))
+  [FOL FORWARD CHAINING] Derived: Safe((7, 3)), Safe((6, 2))
+ASK: |Safe|=24, Mines=[(5, 2)], |FileCands|=25
+ASK BC Safe((7, 3)) => True
+  Safe((7, 3)) <= [R_SafeNoTremor]
+    NoTremor((6, 3)) [Percept]
+    Visited((6, 3)) [Percept]
+    Adjacent((7, 3), (6, 3)) [Grid:Adjacent]
+ACTION: ('MOVE', 'N') | SAFE_EXPLORE | Safe target (7, 3): P(File)=0.000, E[FileElim]=1.2, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=3
+
+--- Step 18 | pos=(7, 3) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=82 ---
+TELL: Visited(7, 3), NoTremor(7, 3), Signal=NONE
+  [PROP PROOF] Resolution: ~Tremor_7_3 & (Tremor_7_3 | ~Mine_8_3) |- ~Mine_8_3 (Safe (8, 3))
+  [PROP PROOF] Resolution: ~Tremor_7_3 & (Tremor_7_3 | ~Mine_7_2) |- ~Mine_7_2 (Safe (7, 2))
+  [FOL FORWARD CHAINING] Derived: Safe((8, 3)), Safe((7, 2))
+ASK: |Safe|=26, Mines=[(5, 2)], |FileCands|=24
+ASK BC Safe((8, 3)) => True
+  Safe((8, 3)) <= [R_SafeNoTremor]
+    NoTremor((7, 3)) [Percept]
+    Visited((7, 3)) [Percept]
+    Adjacent((8, 3), (7, 3)) [Grid:Adjacent]
+ACTION: ('MOVE', 'N') | SAFE_EXPLORE | Safe target (8, 3): P(File)=0.000, E[FileElim]=23.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=2
+
+--- Step 19 | pos=(8, 3) | tremor=True | signal=WEAK | has_file=False | last_result=OK | actions_left=81 ---
+TELL: Visited(8, 3), Tremor(8, 3), Signal=WEAK
+  [INTEL REVISION] Intel Revision: Dropped R12 (FILE at (2, 5), p_acc=0.296) because cell (2, 5) eliminated as FILE by sensors.
+  [INTEL REVISION] Intel Revision: Dropped R14 (FILE at (4, 7), p_acc=0.279) because cell (4, 7) eliminated as FILE by sensors.
+  [PROP PROOF] Unit Resolution: (File_1_1 | File_1_2 | File_1_3 | File_1_4 | File_1_5 | File_1_6 | File_1_7 | File_1_8 | File_2_1 | File_2_2 | File_2_3 | File_2_4 | File_2_5 | File_2_6 | File_2_7 | File_2_8 | File_3_1 | File_3_2 | File_3_3 | File_3_4 | File_3_5 | File_3_6 | File_3_7 | File_3_8 | File_4_1 | File_4_2 | File_4_3 | File_4_4 | File_4_5 | File_4_6 | File_4_7 | File_4_8 | File_5_1 | File_5_2 | File_5_3 | File_5_4 | File_5_5 | File_5_6 | File_5_7 | File_5_8 | File_6_1 | File_6_2 | File_6_3 | File_6_4 | File_6_5 | File_6_6 | File_6_7 | File_6_8 | File_7_1 | File_7_2 | File_7_3 | File_7_4 | File_7_5 | File_7_6 | File_7_7 | File_7_8 | File_8_1 | File_8_2 | File_8_3 | File_8_4 | File_8_5 | File_8_6 | File_8_7 | File_8_8) |- File_8_1 (File at (8, 1))
+  [PROP PROOF] Unit Resolution: (~File_8_1 | ~Mine_8_1) |- ~Mine_8_1 (Safe (8, 1))
+  [FOL FORWARD CHAINING] Derived: File((8, 1)), Safe((8, 1))
+  [RESOLUTION REFUTATION PROOF] File at (8, 1):
+    Resolve (~File_8_1) + (File_6_3 | File_7_2 | File_7_4 | File_8_1 | File_8_5) => (File_6_3 | File_7_2 | File_7_4 | File_8_5)
+    Resolve (File_6_3 | File_7_2 | File_7_4 | File_8_5) + (~File_6_3) => (File_7_2 | File_7_4 | File_8_5)
+    Resolve (File_7_2 | File_7_4 | File_8_5) + (~File_8_5) => (File_7_2 | File_7_4)
+    Resolve (File_7_2 | File_7_4) + (~File_7_4) => (File_7_2)
+    Resolve (File_7_2) + (~File_7_2) => FALSE (Empty Clause) [QED]
+ASK: |Safe|=27, Mines=[(5, 2)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((7, 2)) => True
+  Safe((7, 2)) <= [R_SafeNoTremor]
+    NoTremor((7, 3)) [Percept]
+    Visited((7, 3)) [Percept]
+    Adjacent((7, 2), (7, 3)) [Grid:Adjacent]
+ACTION: ('MOVE', 'S') | SAFE_EXPLORE | Safe target (7, 2): P(File)=0.000, E[FileElim]=0.0, unk_nbrs=2, bfs_dist=2, dist_to_hotspot((8, 1))=2
+
+--- Step 20 | pos=(7, 3) | tremor=False | signal=NONE | has_file=False | last_result=OK | actions_left=80 ---
+TELL: Visited(7, 3), NoTremor(7, 3), Signal=NONE
+ASK: |Safe|=27, Mines=[(5, 2)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((7, 2)) => True
+  Safe((7, 2)) <= [R_SafeNoTremor]
+    NoTremor((7, 3)) [Percept]
+    Visited((7, 3)) [Percept]
+    Adjacent((7, 2), (7, 3)) [Grid:Adjacent]
+ACTION: ('MOVE', 'W') | SAFE_EXPLORE | Safe target (7, 2): P(File)=0.000, E[FileElim]=0.0, unk_nbrs=2, bfs_dist=1, dist_to_hotspot((8, 1))=2
+
+--- Step 21 | pos=(7, 2) | tremor=False | signal=WEAK | has_file=False | last_result=OK | actions_left=79 ---
+TELL: Visited(7, 2), NoTremor(7, 2), Signal=WEAK
+  [PROP PROOF] Resolution: ~Tremor_7_2 & (Tremor_7_2 | ~Mine_8_2) |- ~Mine_8_2 (Safe (8, 2))
+  [PROP PROOF] Resolution: ~Tremor_7_2 & (Tremor_7_2 | ~Mine_7_1) |- ~Mine_7_1 (Safe (7, 1))
+  [PROP PROOF] Unit Resolution: (Mine_7_3 | Mine_8_2 | Mine_8_4 | ~Tremor_8_3) |- Mine_8_4 (Mine at (8, 4))
+  [FOL FORWARD CHAINING] Derived: Safe((8, 2)), Safe((7, 1)), Mine((8, 4)), Retrievable((8, 1))
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((8, 1)) => True
+  Safe((8, 1)) <= [R_SafeIfFile]
+    File((8, 1)) [UniqueCandidateClosure]
+ACTION: ('MOVE', 'N') | RETRIEVE_PROVEN_FILE | File uniquely proven at (8, 1) and safe; BFS distance 2.
+
+--- Step 22 | pos=(8, 2) | tremor=False | signal=STRONG | has_file=False | last_result=OK | actions_left=78 ---
+TELL: Visited(8, 2), NoTremor(8, 2), Signal=STRONG
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((8, 1)) => True
+  Safe((8, 1)) <= [R_SafeIfFile]
+    File((8, 1)) [UniqueCandidateClosure]
+ACTION: ('MOVE', 'W') | RETRIEVE_PROVEN_FILE | File uniquely proven at (8, 1) and safe; BFS distance 1.
+
+--- Step 23 | pos=(8, 1) | tremor=False | signal=NONE | has_file=True | last_result=FOUND_FILE | actions_left=77 ---
+TELL: Visited(8, 1), NoTremor(8, 1), Signal=NONE
+  [PROP PROOF] Unit Fact: FOUND_FILE at (8, 1) => File_8_1 is TRUE; all other File_r_c eliminated by uniqueness.
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((1, 1)) => True
+  Safe((1, 1)) <= [R_ClearStart]
+    ClearStart((1, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'E') | RETURN_TO_MP | BFS along proven-safe cells (preferring visited) to MP; 11 steps left.
+
+--- Step 24 | pos=(8, 2) | tremor=False | signal=NONE | has_file=True | last_result=OK | actions_left=76 ---
+TELL: Visited(8, 2), NoTremor(8, 2), Signal=NONE
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((1, 1)) => True
+  Safe((1, 1)) <= [R_ClearStart]
+    ClearStart((1, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'E') | RETURN_TO_MP | BFS along proven-safe cells (preferring visited) to MP; 10 steps left.
+
+--- Step 25 | pos=(8, 3) | tremor=True | signal=NONE | has_file=True | last_result=OK | actions_left=75 ---
+TELL: Visited(8, 3), Tremor(8, 3), Signal=NONE
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((1, 1)) => True
+  Safe((1, 1)) <= [R_ClearStart]
+    ClearStart((1, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'S') | RETURN_TO_MP | BFS along proven-safe cells (preferring visited) to MP; 9 steps left.
+
+--- Step 26 | pos=(7, 3) | tremor=False | signal=NONE | has_file=True | last_result=OK | actions_left=74 ---
+TELL: Visited(7, 3), NoTremor(7, 3), Signal=NONE
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((1, 1)) => True
+  Safe((1, 1)) <= [R_ClearStart]
+    ClearStart((1, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'S') | RETURN_TO_MP | BFS along proven-safe cells (preferring visited) to MP; 8 steps left.
+
+--- Step 27 | pos=(6, 3) | tremor=False | signal=NONE | has_file=True | last_result=OK | actions_left=73 ---
+TELL: Visited(6, 3), NoTremor(6, 3), Signal=NONE
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((1, 1)) => True
+  Safe((1, 1)) <= [R_ClearStart]
+    ClearStart((1, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'S') | RETURN_TO_MP | BFS along proven-safe cells (preferring visited) to MP; 7 steps left.
+
+--- Step 28 | pos=(5, 3) | tremor=True | signal=NONE | has_file=True | last_result=OK | actions_left=72 ---
+TELL: Visited(5, 3), Tremor(5, 3), Signal=NONE
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((1, 1)) => True
+  Safe((1, 1)) <= [R_ClearStart]
+    ClearStart((1, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'S') | RETURN_TO_MP | BFS along proven-safe cells (preferring visited) to MP; 6 steps left.
+
+--- Step 29 | pos=(4, 3) | tremor=False | signal=NONE | has_file=True | last_result=OK | actions_left=71 ---
+TELL: Visited(4, 3), NoTremor(4, 3), Signal=NONE
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((1, 1)) => True
+  Safe((1, 1)) <= [R_ClearStart]
+    ClearStart((1, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'S') | RETURN_TO_MP | BFS along proven-safe cells (preferring visited) to MP; 5 steps left.
+
+--- Step 30 | pos=(3, 3) | tremor=False | signal=NONE | has_file=True | last_result=OK | actions_left=70 ---
+TELL: Visited(3, 3), NoTremor(3, 3), Signal=NONE
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((1, 1)) => True
+  Safe((1, 1)) <= [R_ClearStart]
+    ClearStart((1, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'W') | RETURN_TO_MP | BFS along proven-safe cells (preferring visited) to MP; 4 steps left.
+
+--- Step 31 | pos=(3, 2) | tremor=False | signal=NONE | has_file=True | last_result=OK | actions_left=69 ---
+TELL: Visited(3, 2), NoTremor(3, 2), Signal=NONE
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((1, 1)) => True
+  Safe((1, 1)) <= [R_ClearStart]
+    ClearStart((1, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'W') | RETURN_TO_MP | BFS along proven-safe cells (preferring visited) to MP; 3 steps left.
+
+--- Step 32 | pos=(3, 1) | tremor=False | signal=NONE | has_file=True | last_result=OK | actions_left=68 ---
+TELL: Visited(3, 1), NoTremor(3, 1), Signal=NONE
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((1, 1)) => True
+  Safe((1, 1)) <= [R_ClearStart]
+    ClearStart((1, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'S') | RETURN_TO_MP | BFS along proven-safe cells (preferring visited) to MP; 2 steps left.
+
+--- Step 33 | pos=(2, 1) | tremor=False | signal=NONE | has_file=True | last_result=OK | actions_left=67 ---
+TELL: Visited(2, 1), NoTremor(2, 1), Signal=NONE
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Safe((1, 1)) => True
+  Safe((1, 1)) <= [R_ClearStart]
+    ClearStart((1, 1)) [Axiom:ClearStart]
+ACTION: ('MOVE', 'S') | RETURN_TO_MP | BFS along proven-safe cells (preferring visited) to MP; 1 steps left.
+
+--- Step 34 | pos=(1, 1) | tremor=False | signal=NONE | has_file=True | last_result=OK | actions_left=66 ---
+TELL: Visited(1, 1), NoTremor(1, 1), Signal=NONE
+ASK: |Safe|=29, Mines=[(5, 2), (8, 4)], |FileCands|=1 ([(8, 1)])
+ASK BC Retrievable(?x) => True
+  Retrievable((8, 1)) <= [R_Retrievable]
+    File((8, 1)) [UniqueCandidateClosure]
+    Safe((8, 1)) <= [R_SafeIfFile]
+      File((8, 1)) [UniqueCandidateClosure]
+    ReachableFromMP((8, 1)) <= [R_ReachableStep]
+      ReachableFromMP((7, 1)) <= [R_ReachableStep]
+        ReachableFromMP((7, 2)) <= [R_ReachableStep]
+          ReachableFromMP((7, 3)) <= [R_ReachableStep]
+ACTION: ('EXTRACT',) | EXTRACT | At MP (1,1) carrying the classified file.
+
+=== MISSION ENDED | result=EXTRACTED | alive=True | has_file=True | actions_left=65 | summary={'map': 'map_B', 'file_extracted': True, 'agent_alive': True, 'actions_used': 35, 'actions_left': 65} ===
